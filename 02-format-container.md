@@ -1,6 +1,6 @@
 # Контейнер: header, preview, body
 
-Нормативная детализация — [`spec/HSHT-CONTAINER.md`](https://github.com/hi4c0ck/hsht/blob/main/spec/HSHT-CONTAINER.md); здесь — объяснение и следствия для реализаций. Файл `.hsht` = 64-байтовый header + 32-байтовый preview + тело KDL 2.0 в UTF-8. Фиксированный префикс — 96 байт: каталог может читать метаданные файла, не трогая тело (Stage A, см. [ленивую индексацию](../04-engine/lazy-indexing.md)).
+Нормативная детализация — [`spec/HSHT-CONTAINER.md`](https://github.com/hi4c0ck/hsht/blob/main/spec/HSHT-CONTAINER.md); здесь — объяснение и следствия для реализаций. Файл `.hsht` = 64-байтовый header + 32-байтовый preview + тело KDL 2.0 в UTF-8. Фиксированный префикс — 96 байт: каталог может читать метаданные файла, не трогая тело (Stage A, см. [ленивую индексацию](04-engine-lazy-indexing)).
 
 Все числовые поля — little-endian. UUID внутри фингерпринтов — байты в network byte order (RFC 9562), не зависящие от платформенной сериализации GUID.
 
@@ -13,8 +13,8 @@
 | 0x05 | 1 | Minor | `0` в формате 1.0 |
 | 0x06 | 2 | Header size | ровно 64, иначе `HeaderSizeMismatch` |
 | 0x08 | 4 | Flags | `0` в 1.0; неизвестные биты зарезервированы |
-| 0x0C | 8 | Layer routing fingerprint | u64 LE; см. [BLAKE3](../03-methodology/blake3-and-fingerprints.md) |
-| 0x14 | 16 | Node routing fingerprint | 16 байт; см. [BLAKE3](../03-methodology/blake3-and-fingerprints.md) |
+| 0x0C | 8 | Layer routing fingerprint | u64 LE; см. [BLAKE3](03-methodology-blake3-and-fingerprints) |
+| 0x14 | 16 | Node routing fingerprint | 16 байт; см. [BLAKE3](03-methodology-blake3-and-fingerprints) |
 | 0x24 | 8 | Body length | u64 LE; > 256 МиБ → `BodyTooLarge` до аллокации |
 | 0x2C | 2 | Preview length | ровно 32 |
 | 0x2E | 2 | Preview schema | `1` |
@@ -32,7 +32,7 @@ Preview **производен** из документа и никогда не 
 
 ## Тело
 
-UTF-8 документ KDL 2.0 по [Core-схеме](kdl-core-schema.md). Читатель обязан прочитать ровно `body_len` байт после префикса и проверить CRC; хвостовые байты после тела строгим ридером 0.1.x отвергаются (см. [совместимость](versioning-compatibility.md)). Предел тела в эталонном ридере — `MAX_BODY_SIZE` = 256 МиБ: проверка происходит **до** аллокации буфера под `body_len`, чтобы враждебный заголовок не мог заставить ридер выделить гигабайты.
+UTF-8 документ KDL 2.0 по [Core-схеме](02-format-kdl-core-schema). Читатель обязан прочитать ровно `body_len` байт после префикса и проверить CRC; хвостовые байты после тела строгим ридером 0.1.x отвергаются (см. [совместимость](02-format-versioning-compatibility)). Предел тела в эталонном ридере — `MAX_BODY_SIZE` = 256 МиБ: проверка происходит **до** аллокации буфера под `body_len`, чтобы враждебный заголовок не мог заставить ридер выделить гигабайты.
 
 ## Проверки ридера и ошибки (`hsht_core::Error`)
 

@@ -43,4 +43,4 @@ NodeCatalog → Forward CSR + Reverse CSR (+ Delta) → traversal / resolve
         └── Federation: несколько маунтов → один логический граф
 ```
 
-Дальше: [Принципы](principles.md) — решения, которые нельзя пересматривать по ходу; [формат контейнера](../02-format/container.md) — точные поля; [карта крейтов](layered-map.md) — где что живёт в коде.
+Дальше: [Принципы](01-overview-principles) — решения, которые нельзя пересматривать по ходу; [формат контейнера](02-format-container) — точные поля; [карта крейтов](01-overview-layered-map) — где что живёт в коде.

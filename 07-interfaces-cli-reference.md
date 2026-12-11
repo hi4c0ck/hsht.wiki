@@ -44,4 +44,4 @@ hsht graph incoming urn:hsht:01900000-0000-7000-8000-000000000001 --root . --jso
 hsht doctor --root .
 ```
 
-Запуск MCP-сервера: `hsht-mcp --root <dir>` (отдельный бинарь, см. [MCP](mcp-tools.md)).
+Запуск MCP-сервера: `hsht-mcp --root <dir>` (отдельный бинарь, см. [MCP](07-interfaces-mcp-tools)).

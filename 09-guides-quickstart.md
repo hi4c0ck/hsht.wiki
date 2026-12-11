@@ -32,7 +32,7 @@ hsht resolve urn:hsht:01900000-0000-7000-8000-000000000002 --root .
 hsht doctor --root .
 ```
 
-Связи между документами задаются в телах (`@ref target="urn:hsht:..."`); минимальный `init` создаёт документ без отношений — для них используйте `import` с готовым телом или библиотечный `render_document` (см. [Rust API](../07-interfaces/rust-api.md)).
+Связи между документами задаются в телах (`@ref target="urn:hsht:..."`); минимальный `init` создаёт документ без отношений — для них используйте `import` с готовым телом или библиотечный `render_document` (см. [Rust API](07-interfaces-rust-api)).
 
 ## Сквозной пример: два проекта (examples/cross-project)
 

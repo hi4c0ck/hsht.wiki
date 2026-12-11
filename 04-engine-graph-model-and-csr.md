@@ -29,4 +29,4 @@ A --@pipe--> B  (relationship id 3, event="changed")
 
 `GraphBuilder`: `add_node`, `add_relationships(source, rels)` (повторные вызовы додают рёбра, не заменяют), `add_edge`, `add_declarations(&Declarations)`, `build()` → снапшот. `Declarations { nodes, outgoing: Vec<(NodeId, Vec<Relationship>)> }` — входной формат «что объявили документы»: из него одинаково строятся снапшот и индексные снапшоты на диске.
 
-Согласованность снапшота проверяема: `is_consistent()` сходится offsets/edges/catalog. Измеренная стоимость построения — см. [производительность](../08-conformance/performance-results.md): на 100k узлов/1M рёбер CSR-build ≈ 1.9 с, на 1M/10M — суперлинейно (~200 с); это известный оптимизационный долг, а не целевая характеристика (подробно — в roadmap).
+Согласованность снапшота проверяема: `is_consistent()` сходится offsets/edges/catalog. Измеренная стоимость построения — см. [производительность](08-conformance-performance-results): на 100k узлов/1M рёбер CSR-build ≈ 1.9 с, на 1M/10M — суперлинейно (~200 с); это известный оптимизационный долг, а не целевая характеристика (подробно — в roadmap).
